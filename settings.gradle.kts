@@ -24,7 +24,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Multi Module Template"
+rootProject.name = "SDP Sample"
 include(":app")
 include(":data")
 include(":domain")

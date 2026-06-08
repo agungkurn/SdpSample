@@ -27,7 +27,7 @@ class CommonUiPlugin : Plugin<Project> {
             }
 
             dependencies {
-                implementation(libs.androidx.navigation.get())
+                implementation(libs.bundles.androidx.navigation)
                 implementation(libs.kotlinx.serialization.get())
                 androidTestImplementation(libs.androidx.junit.get())
                 androidTestImplementation(libs.androidx.espresso.core.get())

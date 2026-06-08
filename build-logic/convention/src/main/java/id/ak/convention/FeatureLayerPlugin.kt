@@ -37,7 +37,7 @@ class FeatureLayerPlugin : Plugin<Project> {
                 implementation(project(ConventionConstants.domainModule))
                 implementation(libs.hilt.android.get())
                 implementation(libs.hilt.navigation.get())
-                implementation(libs.androidx.navigation.get())
+                implementation(libs.bundles.androidx.navigation)
                 implementation(libs.kotlinx.serialization.get())
                 androidTestImplementation(libs.androidx.junit.get())
                 androidTestImplementation(libs.androidx.espresso.core.get())

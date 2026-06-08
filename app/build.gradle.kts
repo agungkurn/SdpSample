@@ -8,11 +8,11 @@ plugins {
 }
 
 android {
-    namespace = "id.ak.multimoduletemplate"
+    namespace = "id.ak.sdp"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "id.ak.multimoduletemplate"
+        applicationId = "id.ak.sdp"
         minSdk = 28
         targetSdk = 37
         versionCode = 1
