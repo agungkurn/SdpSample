@@ -50,6 +50,7 @@ dependencies {
     implementation(project(":domain"))
     implementation(project(":features:home"))
     implementation(project(":features:create"))
+    implementation(project(":features:details"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

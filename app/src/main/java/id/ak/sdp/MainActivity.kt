@@ -19,6 +19,7 @@ import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.ui.NavDisplay
 import dagger.hilt.android.AndroidEntryPoint
 import id.ak.sdp.create.CreateTaskScreen
+import id.ak.sdp.details.TaskDetailsScreen
 import id.ak.sdp.home.HomeScreen
 import id.ak.sdp.ui.theme.SdpSampleTheme
 
@@ -60,9 +61,9 @@ fun MainContent(modifier: Modifier = Modifier) {
                 initialContentExit = slideOutVertically { it } + fadeOut()
             )
         },
-        entryProvider = {
-            when (it) {
-                MainRoute.Home -> NavEntry(it) {
+        entryProvider = { route ->
+            when (route) {
+                MainRoute.Home -> NavEntry(route) {
                     HomeScreen(
                         modifier = Modifier.fillMaxSize(),
                         openCreateTask = {
@@ -74,7 +75,7 @@ fun MainContent(modifier: Modifier = Modifier) {
                     )
                 }
 
-                MainRoute.Create -> NavEntry(it) {
+                MainRoute.Create -> NavEntry(route) {
                     CreateTaskScreen(
                         modifier = Modifier.fillMaxSize(),
                         close = {
@@ -86,10 +87,22 @@ fun MainContent(modifier: Modifier = Modifier) {
                     )
                 }
 
-                is MainRoute.Details -> NavEntry(it) {
+                is MainRoute.Details -> NavEntry(route) {
+                    TaskDetailsScreen(
+                        taskId = route.id,
+                        close = {
+                            backstack.removeLastOrNull()
+                        },
+                        onNavigateUp = {
+                            backstack.removeLastOrNull()
+                        },
+                        onEdit = {
+                            backstack.add(MainRoute.Edit(route.id))
+                        }
+                    )
                 }
 
-                is MainRoute.Edit -> NavEntry(it) {
+                is MainRoute.Edit -> NavEntry(route) {
                 }
             }
         }
