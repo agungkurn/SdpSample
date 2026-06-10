@@ -40,8 +40,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import id.ak.convention.features.home.R
 import id.ak.sdp.domain.entity.TaskDetails
+import id.ak.sdp.features.home.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -103,7 +103,7 @@ fun HomeScreen(
                         leadingIcon = {
                             AnimatedVisibility(visible = selected) {
                                 Icon(
-                                    painterResource(R.drawable.baseline_check_24),
+                                    painterResource(id.ak.sdp.common.ui.R.drawable.baseline_check_24),
                                     contentDescription = it.name
                                 )
                             }

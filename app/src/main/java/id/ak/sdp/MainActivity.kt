@@ -3,6 +3,14 @@ package id.ak.sdp
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
@@ -10,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.ui.NavDisplay
 import dagger.hilt.android.AndroidEntryPoint
+import id.ak.sdp.create.CreateTaskScreen
 import id.ak.sdp.home.HomeScreen
 import id.ak.sdp.ui.theme.SdpSampleTheme
 
@@ -33,10 +42,29 @@ fun MainContent(modifier: Modifier = Modifier) {
         modifier = modifier,
         backStack = backstack,
         onBack = backstack::removeLastOrNull,
+        transitionSpec = {
+            ContentTransform(
+                targetContentEnter = slideInVertically { it } + fadeIn(),
+                initialContentExit = ExitTransition.None
+            )
+        },
+        popTransitionSpec = {
+            ContentTransform(
+                targetContentEnter = EnterTransition.None,
+                initialContentExit = slideOutVertically { it } + fadeOut()
+            )
+        },
+        predictivePopTransitionSpec = {
+            ContentTransform(
+                targetContentEnter = EnterTransition.None,
+                initialContentExit = slideOutVertically { it } + fadeOut()
+            )
+        },
         entryProvider = {
             when (it) {
                 MainRoute.Home -> NavEntry(it) {
                     HomeScreen(
+                        modifier = Modifier.fillMaxSize(),
                         openCreateTask = {
                             backstack.add(MainRoute.Create)
                         },
@@ -47,6 +75,15 @@ fun MainContent(modifier: Modifier = Modifier) {
                 }
 
                 MainRoute.Create -> NavEntry(it) {
+                    CreateTaskScreen(
+                        modifier = Modifier.fillMaxSize(),
+                        close = {
+                            backstack.removeLastOrNull()
+                        },
+                        onNavigateUp = {
+                            backstack.removeLastOrNull()
+                        }
+                    )
                 }
 
                 is MainRoute.Details -> NavEntry(it) {

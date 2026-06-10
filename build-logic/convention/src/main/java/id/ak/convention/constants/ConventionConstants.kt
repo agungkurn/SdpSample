@@ -8,7 +8,7 @@ internal object ConventionConstants {
         "/META-INF/{AL2.0,LGPL2.1}",
         "/META-INF/gradle/incremental.annotation.processors"
     )
-    const val BASE_NAME = "id.ak.convention"
+    const val BASE_NAME = "id.ak.sdp"
     const val KSP = "ksp"
     const val FREE_COMPILER = "-opt-in=kotlin.RequiresOptIn"
 }
