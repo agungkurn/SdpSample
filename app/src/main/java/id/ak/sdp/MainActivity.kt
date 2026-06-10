@@ -20,6 +20,7 @@ import androidx.navigation3.ui.NavDisplay
 import dagger.hilt.android.AndroidEntryPoint
 import id.ak.sdp.create.CreateTaskScreen
 import id.ak.sdp.details.TaskDetailsScreen
+import id.ak.sdp.edit.EditTaskScreen
 import id.ak.sdp.home.HomeScreen
 import id.ak.sdp.ui.theme.SdpSampleTheme
 
@@ -103,6 +104,15 @@ fun MainContent(modifier: Modifier = Modifier) {
                 }
 
                 is MainRoute.Edit -> NavEntry(route) {
+                    EditTaskScreen(
+                        taskId = route.id,
+                        close = {
+                            backstack.removeLastOrNull()
+                        },
+                        onNavigateUp = {
+                            backstack.removeLastOrNull()
+                        }
+                    )
                 }
             }
         }

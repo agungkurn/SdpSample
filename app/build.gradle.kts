@@ -51,6 +51,7 @@ dependencies {
     implementation(project(":features:home"))
     implementation(project(":features:create"))
     implementation(project(":features:details"))
+    implementation(project(":features:edit"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
